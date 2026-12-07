@@ -4,7 +4,6 @@
 import { existsSync } from "node:fs";
 import { env, platform } from "node:process";
 import { fileURLToPath } from "node:url";
-import { Builder } from "selenium-webdriver";
 import * as firefox from "selenium-webdriver/firefox.js";
 
 export const GECKO_ID = "rsstreams@florinungur.com";
@@ -55,10 +54,8 @@ export async function buildDriver(): Promise<firefox.Driver> {
     // system access. It's a geckodriver flag, so `Options.addArguments` rejects it.
     const service = new firefox.ServiceBuilder().addArguments("--allow-system-access");
 
-    const driver = await new Builder()
-        .forBrowser("firefox")
-        .setFirefoxOptions(options)
-        .setFirefoxService(service)
-        .build();
-    return driver as firefox.Driver;
+    const driver = firefox.Driver.createSession(options, service.build());
+    // Surfaces a failed session start here rather than at the first command.
+    await driver.getSession();
+    return driver;
 }

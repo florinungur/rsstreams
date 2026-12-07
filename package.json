@@ -30,19 +30,20 @@
         "check:listing": "node scripts/check-amo-listing.mjs"
     },
     "devDependencies": {
-        "@types/firefox-webext-browser": "^143.0.0",
-        "@types/node": "^25.9.1",
-        "@types/selenium-webdriver": "^4.35.5",
-        "@vitest/coverage-v8": "^4.1.12",
-        "jsdom": "^29.1.1",
-        "oxfmt": "^0.51.0",
-        "oxlint": "^1.66.0",
-        "oxlint-tsgolint": "^7.0.2006",
-        "selenium-webdriver": "4.44.0",
-        "typescript": "^5.9.3",
-        "vitest": "^4.1.12",
+        "@types/firefox-webext-browser": "^143.0.1",
+        "@types/node": "^26.6.11",
+        "@types/selenium-webdriver": "^4.35.7",
+        "@vitest/coverage-v8": "^5.1.2",
+        "jsdom": "^31.0.1",
+        "oxfmt": "^0.81.0",
+        "oxlint": "^1.96.0",
+        "oxlint-tsgolint": "^7.0.2009",
+        "selenium-webdriver": "4.54.0",
+        "typescript": "^7.0.2",
+        "vite": "^8.4.1",
+        "vitest": "^5.1.2",
         "web-ext": "10.8.0",
-        "wxt": "0.20.26"
+        "wxt": "0.21.5"
     },
-    "packageManager": "pnpm@11.3.0"
+    "packageManager": "pnpm@12.26.0"
 }
