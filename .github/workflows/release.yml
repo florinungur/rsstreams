@@ -27,7 +27,7 @@ jobs:
 
       - uses: pnpm/action-setup@v6
 
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         # This job holds the AMO secret, so it installs without the pnpm cache:
         # pnpm reuses a restored store's files without re-hashing them.
         with:
