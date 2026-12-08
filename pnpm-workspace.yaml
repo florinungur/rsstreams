@@ -6,7 +6,4 @@ auditLevel: moderate
 minimumReleaseAge: 1440
 
 # Audit a package's build script before listing it here.
-allowBuilds:
-  # Selects the platform-specific native binary; required by WXT/Vite build.
-  esbuild: true
-  spawn-sync: false
+allowBuilds: {}
