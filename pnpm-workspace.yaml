@@ -1,6 +1,8 @@
 strictPeerDependencies: true
 autoInstallPeers: false
 
+# package.json holds web-ext at 10.8.0, since 10.9.0 pulls in minimatch 10 through
+# multimatch 8, and minimatch 10 has two advisories at this level that only 11 fixes.
 auditLevel: moderate
 
 minimumReleaseAge: 1440
