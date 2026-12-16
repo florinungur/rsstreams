@@ -9,3 +9,14 @@ minimumReleaseAge: 1440
 
 # Audit a package's build script before listing it here.
 allowBuilds: {}
+
+# Floors that clear advisories on transitive deps. An override replaces the
+# consumer's range, so a raised open floor resolves to the newest release, majors
+# included; cap it where the consumer can't take the next major.
+overrides:
+  # The fix landed in 8.1.0, two majors past the ^6.1.0 that css-select 5 and
+  # cheerio-select 2 ask for. 8 keeps 6's exports, and Node's require(esm) loads the
+  # ESM-only 8 into their CommonJS. Capped at 8, the newest major checked against them.
+  css-what: "^8.1.0"
+  # addons-linter pins 7.8.5 exactly. Scoped to 7, so a 5 or 6 consumer keeps its major.
+  semver@7: "^7.8.6"
