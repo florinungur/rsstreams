@@ -10,7 +10,7 @@ minimumReleaseAge: 1440
 # Audit a package's build script before listing it here.
 allowBuilds: {}
 
-# Floors that clear advisories on transitive deps. An override replaces the
+# Floors and removals that clear advisories on transitive deps. A floor replaces the
 # consumer's range, so a raised open floor resolves to the newest release, majors
 # included; cap it where the consumer can't take the next major.
 overrides:
@@ -22,3 +22,17 @@ overrides:
   # The addons-linter package pins 7.8.5 exactly. The @7 scope leaves a 5 or 6
   # consumer on its own major.
   semver@7: "^7.8.6"
+  # The fixes landed in domutils 4.1.0 and parse5 8.1.1, a major past what cheerio 1.2
+  # and htmlparser2 10 ask for.
+  domutils@3: "^4.1.0"
+  parse5@7: "^8.1.1"
+  # The web-ext package loads adbkit only for its firefox-android target, so this
+  # drops it, and node-forge with it. That target fails on the missing package until
+  # this entry is deleted.
+  "web-ext>@devicefarmer/adbkit": "-"
+
+# Version 4 of domutils dropped the isTag export that cheerio-select 2 and css-select 5
+# call, so the patch puts it back. Delete the patch once addons-linter pins a cheerio
+# built on domutils 4.
+patchedDependencies:
+  domutils@4: patches/domutils@4.patch
